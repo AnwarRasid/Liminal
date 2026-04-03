@@ -1,0 +1,128 @@
+<UserControl x:Class="Liminal.Views.InsightsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Liminal.ViewModels">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                  Background="{StaticResource BackgroundBrush}">
+        <StackPanel Margin="40,48,40,40" MaxWidth="560">
+
+            <!-- Header -->
+            <TextBlock Style="{StaticResource HeadingMedium}" Text="Insights"
+                       Margin="0,0,0,8" />
+            <TextBlock Style="{StaticResource BodyTextSecondary}"
+                       Text="Patterns you might not see yourself."
+                       Margin="0,0,0,24" />
+
+            <!-- No entries state -->
+            <Border Style="{StaticResource Card}"
+                    Visibility="{Binding HasEntries, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}">
+                <TextBlock Style="{StaticResource BodyTextSecondary}"
+                           Text="Write some journal entries first. Once you have a few, come back here to discover what patterns emerge."
+                           HorizontalAlignment="Center" TextAlignment="Center" />
+            </Border>
+
+            <!-- Has entries -->
+            <StackPanel Visibility="{Binding HasEntries, Converter={StaticResource BoolToVis}}">
+
+                <!-- Generate button -->
+                <Button Style="{StaticResource PrimaryButton}"
+                        Content="Generate insights"
+                        HorizontalAlignment="Left"
+                        Command="{Binding GenerateInsightsCommand}"
+                        IsEnabled="{Binding AiAvailable}"
+                        Visibility="{Binding HasInsights, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}"
+                        Margin="0,0,0,16" />
+
+                <!-- AI not available -->
+                <TextBlock Style="{StaticResource CaptionText}"
+                           Text="Your local AI isn't running. Start Ollama to enable insights."
+                           Margin="0,0,0,16"
+                           Visibility="{Binding AiAvailable, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}" />
+
+                <!-- Loading -->
+                <Border Style="{StaticResource Card}"
+                        Visibility="{Binding IsLoading, Converter={StaticResource BoolToVis}}"
+                        Margin="0,0,0,16">
+                    <TextBlock Style="{StaticResource BodyTextSecondary}"
+                               Text="Reading your entries and looking for patterns..." />
+                </Border>
+
+                <!-- Results -->
+                <StackPanel Visibility="{Binding HasInsights, Converter={StaticResource BoolToVis}}">
+
+                    <!-- Mood trend -->
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource CaptionText}" Text="Overall mood trend" />
+                            <TextBlock Style="{StaticResource HeadingSmall}"
+                                       Text="{Binding MoodTrendLabel}"
+                                       Margin="0,4,0,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Growth -->
+                    <Border Style="{StaticResource GreenCard}" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource HeadingSmall}" Text="Growth observed"
+                                       Margin="0,0,0,8" />
+                            <TextBlock Style="{StaticResource BodyText}"
+                                       Text="{Binding Growth}" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Patterns -->
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource HeadingSmall}" Text="Patterns noticed"
+                                       Margin="0,0,0,8" />
+                            <TextBlock Style="{StaticResource BodyText}"
+                                       Text="{Binding Patterns}" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Strengths -->
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource HeadingSmall}" Text="Strengths"
+                                       Margin="0,0,0,12" />
+                            <ItemsControl ItemsSource="{Binding Strengths}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Style="{StaticResource PillTag}" Margin="0,0,8,8">
+                                            <TextBlock Text="{Binding}"
+                                                       FontFamily="Segoe UI" FontSize="13"
+                                                       Foreground="{StaticResource GreenBrush}" />
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Focus suggestion -->
+                    <Border Style="{StaticResource AccentCard}" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource HeadingSmall}" Text="Gentle suggestion"
+                                       Margin="0,0,0,8" />
+                            <TextBlock Style="{StaticResource BodyText}"
+                                       Text="{Binding Focus}" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Regenerate -->
+                    <Button Style="{StaticResource SecondaryButton}"
+                            Content="Regenerate"
+                            HorizontalAlignment="Left"
+                            Command="{Binding GenerateInsightsCommand}" />
+                </StackPanel>
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

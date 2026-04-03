@@ -1,0 +1,24 @@
+<Application x:Class="Liminal.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="clr-namespace:Liminal.Converters"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styles/Colors.xaml" />
+                <ResourceDictionary Source="Styles/Typography.xaml" />
+                <ResourceDictionary Source="Styles/Controls.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Converters -->
+            <conv:BoolToVisibilityConverter x:Key="BoolToVis" />
+            <conv:NullToVisibilityConverter x:Key="NullToVis" />
+            <conv:MoodToColorConverter x:Key="MoodToColor" />
+            <conv:StringMatchConverter x:Key="StringMatchConverter" />
+            <conv:EntryCountToMilestoneConverter x:Key="EntryCountToMilestone" />
+            <conv:IdMatchConverter x:Key="IdMatchConverter" />
+            <conv:MoodToSolidColorConverter x:Key="MoodToSolidColor" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
