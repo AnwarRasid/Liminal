@@ -103,7 +103,6 @@
 
                         <!-- Placeholder text overlay -->
                         <TextBlock Text="What's on your mind today..."
-                                   Style="{StaticResource CaptionText}"
                                    Margin="18,-185,0,0"
                                    IsHitTestVisible="False"
                                    FontSize="14">
@@ -222,8 +221,7 @@
                 </ItemsControl>
 
                 <!-- Empty state -->
-                <TextBlock Style="{StaticResource BodyTextSecondary}"
-                           Text="No entries yet. Start writing to see them here."
+                <TextBlock Text="No entries yet. Start writing to see them here."
                            HorizontalAlignment="Center"
                            Margin="0,40,0,0">
                     <TextBlock.Style>
